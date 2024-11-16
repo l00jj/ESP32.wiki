@@ -46,6 +46,12 @@ ble.gatts_set_buffer(write_handle, 40, False)
 
 但具体到如何写这个代码和具体原理，没有说明，个人理解是，无论是发送方还是接收方，默认就是 20 字节的单次收发，但在对接连接时，两个设备会商量一个分包传输的规则，这个规则的确定不需要我们写，固件和硬件层面已经做了。但由于各个蓝牙版本和设备的原因，这个并不 100% 有效，也就是未必能商量出一个有效的方法，所以这个方案也未必已经有效，如果有效，那么当发送方需要发送超过 20 字节，会通知接收方走 MTU，这时就需要有 MTU 的缓存池，和处理 MTU 协商的接口，所以需要上面两个步骤都进行。
 
+整个环节：
+1. 设置 MTU 商定时的大小；
+2. 设备接入时，商定 MTU；
+3. 正常接收信息，但超过 20 字符走 MTU；
+4. 完成后也是正常触发 event == 3 IRQ_GATTS_WRITE 修改事件
+
 ```python
 import bluetooth
 import ujson
@@ -71,14 +77,21 @@ uart_service = (
 
 
 ble.config(mtu=100) # 核心代码
-ble.gattc_exchange_mtu(rx) # 核心代码
-# ble.gattc_exchange_mtu(rx, bytes(100)) # 旧版本的 API，不要用
+
+# 商量 MTU
+def negotiate_mtu(conn_handle):
+    # ble.gattc_exchange_mtu(rx, bytes(100)) # 旧版本的 API，不要用，当前把大小设置分离到 config 了
+    try:
+        self.ble.gattc_exchange_mtu(conn_handle) # 核心代码
+    except Exception as e:
+        print("Failed to set MTU:", e)
 
 # 回调函数
 def on_ble_irq(event, data):
     if event == 1: # IRQ_CENTRAL_CONNECT 对接事件
         conn_handle, _, _ = data
-        # 有些代码是在这个位置写 ble.gattc_exchange_mtu(conn_handle)，实际不需要
+        negotiate_mtu(conn_handle) # 对接入的设备进行 MTU 商定
+        
     elif event == 2: # IRQ_CENTRAL_DISCONNECT 断链事件
         conn_handle, _, _ = data
         print("Central disconnected, handle:", conn_handle)
@@ -87,6 +100,7 @@ def on_ble_irq(event, data):
         if value_handle == rx:
             data = ble.gatts_read(rx)
             # on_rx(data) # 这里 data 已经是最终数据了，怎么处理就是具体业务函数了，如果是文本 data.decode('utf-8') 转义一下就行了
+            print("msg", data)
     elif event == 21: #IRQ_MTU_EXCHANGED 发送 MTU 事件
         conn_handle, new_mtu = data
         print("MTU exchanged, new MTU:", new_mtu)
@@ -97,8 +111,6 @@ ble.irq(on_ble_irq)
 
 对于里面可能出现的各种蓝牙事件，文档中描述是 https://docs.micropython.org/en/latest/library/bluetooth.html#bluetooth.BLE.irq
 里面有完整的列表。
-
-如果直接问 AI，有些 AI 会告诉你 `ble.gattc_exchange_mtu(conn_handle)` 需要放在第一次链接通信时，接收到的接口进行设置，但实际情况，我们已经都是预设好对应服务和接口，所以在注册完成拿到具体**可写端口**时就可以设置了。
 
 如果设置成功，也就是 `ble.config(mtu=100)` 和 `ble.gattc_exchange_mtu(rx)` 都生效了，那么在 `event == 3` 之前会出现 `event == 21` 事件，这个事件不处理也可以，因为不需要我们手动去合包和解包。
 
