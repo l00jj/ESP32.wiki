@@ -77,6 +77,7 @@ uart_service = (
 
 
 ble.config(mtu=100) # 核心代码
+ble.gatts_set_buffer(write_handle, 40, False) # 可能需要修改本地缓存池的大小 40 就是在字符长度限制
 
 # 商量 MTU
 def negotiate_mtu(conn_handle):
