@@ -1,6 +1,9 @@
 # 20 个字限制
 
-以下经验为 esp32c3 的固件 `[v1.24.0 (2024-10-25) .bin]`
+正常不会有这个需求，但如果你要设置设备接入 WIFI 或者显示文字，那很可能超过 20 字符，这时基本就是抓瞎，核心需要了解蓝牙的接收方法和分包 MTU。
+
+以下经验为 esp32c3 的固件 `[v1.24.0 (2024-10-25) .bin]`，API 文档 v1.24.0。
+
 !!!
 必须提醒，测试这个问题必须先判断测试用的 APP 或者小程序发出出来的信息确实就是超过 20 个字符，不然测试会浪费不必要的精力，先确保发送端没有问题
 !!!
@@ -21,7 +24,7 @@ https://github.com/orgs/micropython/discussions/11865
 ```python
 ble.gatts_write(write_handle, bytes(1024))
 ```
-连文档中也这样说明 https://docs.micropython.org/en/latest/library/bluetooth.html#gatt-server
+连文档中也这样说明 https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#gatt-server
 也是提示默认只能接收 20 个字节，如果需要加大，需要设置这个参数。
 
 但实际也是无效，个人猜测是因为 esp32 系列的固件都是默认 20 个字节，可能高端型号硬件上可以调节，但 esp32c3 来说，这个是无效的，而且就算有效，也不是解决的办法，因为它设置的是本地的字节大小。
@@ -33,7 +36,7 @@ ble.gatts_write(write_handle, bytes(1024))
 ble.gatts_set_buffer(write_handle, 40, False)
 ```
 
-文档实际也写的很含糊 https://docs.micropython.org/en/latest/library/bluetooth.html#bluetooth.BLE.gatts_set_buffer
+文档实际也写的很含糊 https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#bluetooth.BLE.gatts_set_buffer
 
 我个人的理解，高端的型号如 esp32s3 应该是有用的，他这个设置确实可以修改接收信息的信息池大小，但这个只是修改缓存区的大小，可以理解为，这个设置只设置了厂库的大小，但货的大小没有设置，所以如果货本身就 40 字节的，那么把仓库加大当然可以接收完整，但对于低端型号如 esp32c3，文档也写了，就是 20 字节的，所以调整这个可以发现，设置 40 是无效的，但设置 10 确有效，会切断原本 20 字节的信息，所以这个操作是有用的，只是对这个问题无效。
 
@@ -41,8 +44,9 @@ ble.gatts_set_buffer(write_handle, 40, False)
 
 其关键词就是 ble MTU，这个方向搜索可以有发现。
 其实真正有效的方案文档就写了，但是很含糊总有两处
-- 设置 MTU 大小：[ble.config(mtu=100)](https://docs.micropython.org/en/latest/library/bluetooth.html#bluetooth.BLE.config)
-- 处理 MTU ：[ble.gattc_exchange_mtu(conn_handle)](https://docs.micropython.org/en/latest/library/bluetooth.html#bluetooth.BLE.gattc_exchange_mtu)
+- 设置 MTU 大小：[ble.config(mtu=512)](https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#bluetooth.BLE.config)
+- 处理 MTU ：[ble.gattc_exchange_mtu(conn_handle)](https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#bluetooth.BLE.gattc_exchange_mtu)
+- 设置本地接收信息缓存大小：[ble.gatts_set_buffer(write_handle, 512, False)](https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#bluetooth.BLE.gatts_set_buffer)
 
 但具体到如何写这个代码和具体原理，没有说明，个人理解是，无论是发送方还是接收方，默认就是 20 字节的单次收发，但在对接连接时，两个设备会商量一个分包传输的规则，这个规则的确定不需要我们写，固件和硬件层面已经做了。但由于各个蓝牙版本和设备的原因，这个并不 100% 有效，也就是未必能商量出一个有效的方法，所以这个方案也未必已经有效，如果有效，那么当发送方需要发送超过 20 字节，会通知接收方走 MTU，这时就需要有 MTU 的缓存池，和处理 MTU 协商的接口，所以需要上面两个步骤都进行。
 
@@ -110,7 +114,7 @@ def on_ble_irq(event, data):
 ble.irq(on_ble_irq)
 ```
 
-对于里面可能出现的各种蓝牙事件，文档中描述是 https://docs.micropython.org/en/latest/library/bluetooth.html#bluetooth.BLE.irq
+对于里面可能出现的各种蓝牙事件，文档中描述是 https://docs.micropython.org/en/v1.24.0/library/bluetooth.html#bluetooth.BLE.irq
 里面有完整的列表。
 
 如果设置成功，也就是 `ble.config(mtu=100)` 和 `ble.gattc_exchange_mtu(rx)` 都生效了，那么在 `event == 3` 之前会出现 `event == 21` 事件，这个事件不处理也可以，因为不需要我们手动去合包和解包。
