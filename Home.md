@@ -1,5 +1,12 @@
 记录各种坑
 
+# 有用
+
+> 键盘编码
+https://tool.ip138.com/keycode/
+
+
+
 # 栈深度
 ```
 def test_recursion_limit():
