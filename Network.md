@@ -22,3 +22,15 @@ print(ap.ifconfig())
 ap.active(True)
 ap.config(essid="essid", password="password", authmode=network.AUTH_WPA_WPA2_PSK)
 ```
+
+## 硬件报错
+
+来回切换模式，在 AP 模式下软重启，很可能导致报错，且只能硬重启：
+```
+PROBLEM IN THONNY'S BACK-END: mainloop error (thonny.plugins.micropython.mp_back.ProtocolError: Could not get raw-paste confirmation).
+See Thonny's backend.log for more info.
+You may need to press "Stop/Restart" or hard-reset your MicroPython device and try again.
+
+
+Process ended with exit code 17.
+```
