@@ -3,6 +3,9 @@
 https://www.bilibili.com/video/BV1At421h7Ui
 12:31
 
+## 异形板
+
+https://www.douyin.com/video/7212933700386934027
 
 ## DRV8313 驱动芯片
 
