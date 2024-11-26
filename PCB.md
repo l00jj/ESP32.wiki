@@ -7,6 +7,17 @@ https://www.bilibili.com/video/BV1At421h7Ui
 
 https://www.douyin.com/video/7212933700386934027
 
+## 其他驱动芯片
+
+开关
+NLU200x
+NPN型开关
+https://www.ti.com/cn/lit/ds/symlink/uln2003a.pdf
+
+H桥
+
+https://www.ti.com/cn/lit/ds/symlink/drv8872.pdf?ts=1732583613397
+
 ## DRV8313 驱动芯片
 
 原文：https://www.cnblogs.com/ningmeng484/p/12056935.html
