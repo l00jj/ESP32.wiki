@@ -12,6 +12,11 @@ https://www.bilibili.com/video/BV1DP411V7HL
 恒流芯片
 
 
+## 散热孔设计问题
+
+https://www.bilibili.com/video/BV1og4y1k7s1
+多参照厂家，分孔，锡膏分块，不要涂太多
+
 ## 异形板
 
 https://www.douyin.com/video/7212933700386934027
