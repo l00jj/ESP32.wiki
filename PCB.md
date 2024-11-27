@@ -8,6 +8,9 @@ https://www.bilibili.com/video/BV1At421h7Ui
 https://www.bilibili.com/video/BV1DbxueNECv/
 <img width="647" alt="image" src="https://github.com/user-attachments/assets/61e87a74-9df1-4830-a26a-b2f5f185b109">
 
+https://www.bilibili.com/video/BV1DP411V7HL
+恒流芯片
+
 
 ## 异形板
 
