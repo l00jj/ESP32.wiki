@@ -3,6 +3,12 @@
 https://www.bilibili.com/video/BV1At421h7Ui
 12:31
 
+## LED 指示灯设计
+
+https://www.bilibili.com/video/BV1DbxueNECv/
+<img width="647" alt="image" src="https://github.com/user-attachments/assets/61e87a74-9df1-4830-a26a-b2f5f185b109">
+
+
 ## 异形板
 
 https://www.douyin.com/video/7212933700386934027
