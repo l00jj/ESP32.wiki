@@ -1,3 +1,11 @@
+x 选长脚母排
+x 测试红外接口能否使用RX
+x 测试温控接口能否只使用TX
+x esp32c3的USB串口问题ch340c是否必要
+x esp32c3选型（淘宝）
+x esp32c3是否必须震晶
+
+
 ## 飞线问题
 
 https://www.bilibili.com/video/BV1At421h7Ui
