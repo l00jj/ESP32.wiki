@@ -22,6 +22,11 @@ x esp32c3是否必须震晶
 > 非模组需要
 
 
+https://item.taobao.com/item.htm?id=811410332727
+E101-S3WN8-PS
+8.65
+
+
 ## 飞线问题
 
 https://www.bilibili.com/video/BV1At421h7Ui
