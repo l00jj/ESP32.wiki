@@ -13,13 +13,15 @@ IRFH7440TRPBF https://item.szlcsc.com/68964.html
 
 
 
-### 高端 MOS管
+## 高端 MOS管
 GT015N06TL https://item.szlcsc.com/20979665.html  
 > 连续漏极电流(Id) | 350A  
 > 导通电阻(RDS(on)) | 0.77mΩ@10V  
 
 
-
+## 带驱动的MOS
+[SS6209L-SO-TP](https://item.szlcsc.com/6217794.html)
+> 最大额定持续电流 4A，峰值 8A
 
 ## 步进电机
 ### DRV8833 10V 2A 平替
