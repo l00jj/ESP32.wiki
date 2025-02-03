@@ -3,6 +3,11 @@
 https://www.ti.com.cn/zh-cn/power-management/dcdc-power-modules/power-modules-integrated-inductor/overview.html
 
 ## 驱动
+### 12V 电风扇
+EG2133 https://item.szlcsc.com/210302.html
+IRFH7440TRPBF https://item.szlcsc.com/68964.html
+
+
 
 
 
