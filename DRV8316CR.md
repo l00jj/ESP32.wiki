@@ -21,7 +21,10 @@ GT015N06TL https://item.szlcsc.com/20979665.html
 
 
 
-
+## 步进电机
+平替 DRV8833 10V 2A
+SS8812T-ET-TP https://item.szlcsc.com/3510994.html  
+[高端]SS8841T https://item.szlcsc.com/3909288.html  
 
 
 
