@@ -6,11 +6,15 @@ https://www.ti.com.cn/zh-cn/power-management/dcdc-power-modules/power-modules-in
 
 <img width="551" alt="image" src="https://github.com/user-attachments/assets/d61dafbd-3a58-4864-b648-70af852bccdd" />
 
+## 三相电机
 ### 12V 电风扇
 EG2133 https://item.szlcsc.com/210302.html  
 IRFH7440TRPBF https://item.szlcsc.com/68964.html  
 备选 16-15元
 
+### 小型直驱
+[SS6343M](https://item.szlcsc.com/6217793.html)
+> 2A 持续输出电流 7A 的过流保护
 
 
 ## 高端 MOS管
