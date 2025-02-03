@@ -16,7 +16,7 @@ IRFH7440TRPBF https://item.szlcsc.com/68964.html
 ### 高端 MOS管
 GT015N06TL https://item.szlcsc.com/20979665.html  
 > 连续漏极电流(Id) | 350A
-导通电阻(RDS(on)) | 0.77mΩ@10V  
+> 导通电阻(RDS(on)) | 0.77mΩ@10V  
 
 
 
