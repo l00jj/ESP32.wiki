@@ -13,7 +13,7 @@ IRFH7440TRPBF https://item.szlcsc.com/68964.html
 备选 16-15元
 
 ### 小型直驱
-[SS6343M](https://item.szlcsc.com/6217793.html)
+[SS6343M](https://item.szlcsc.com/6217793.html) ￥4.74
 > 2A 持续输出电流 7A 的过流保护
 
 
