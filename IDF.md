@@ -3,9 +3,11 @@
 
 # 触控功能
 
-[touch_proximity_sensor](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html) 组件
+[触控设计指南](https://github.com/espressif/esp-iot-solution/blob/release/v1.0/documents/touch_pad_solution/touch_sensor_design_cn.md)  
+[touch_proximity_sensor 说明](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html)  
+[touch_proximity_sensor 用例参考](https://github.com/espressif/esp-iot-solution/blob/master/examples/touch/touch_proximity/main/touch_proximity_main.c)  
 
-具体到实现时，核心在于配置设置表，最低启动参数
+touch_proximity_sensor 实现时核心在于配置设置表，最低启动参数
 ``` C
 config.channel_num = 1; // 通道数量
 config.channel_list[0] = TOUCH_PAD_NUM3; // 通道对应的IO
