@@ -13,3 +13,10 @@ https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/get-started/ind
 先定义好文件夹，`python` 先乱填，后面等下载好了再找里面的 python 路径填入即可，如果实在没有再也可以按照官方指导找一个对应的版本，不要太高也不要低于官方建议，有些组件不支持高版本，python 各个版本会对组件名字更新或者干脆移除或者合并了，有些高版本对不上低版本的情况，编译或者调试会报错。
 
 <img width="1392" alt="image" src="https://github.com/user-attachments/assets/83286bb4-f692-4d60-a0df-98153517b1a9" />
+
+
+# vscode 设置
+
+## 关于 c/c++ 格式化
+https://blog.csdn.net/Tony_StarkX/article/details/141894277
+可以选用 `vcFormat`，然后修改 `{` 的位置让整体更紧凑
