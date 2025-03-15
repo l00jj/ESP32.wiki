@@ -1,6 +1,20 @@
 # IDF
 [常用指令](https://blog.51cto.com/zyxfighting/11715800)  
 
+# 触控功能
+
+[touch_proximity_sensor](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html) 组件
+
+具体到实现时，核心在于配置设置表，最低启动参数
+``` C
+config.channel_num = 1; // 通道数量
+config.channel_list[0] = TOUCH_PAD_NUM3; // 通道对应的IO
+config.threshold_p[0] = 0.002; // 通道对应的触发参数
+config.threshold_n[0] = 0.002; // 通道对应的触发参数
+```
+
+
+
 
 # 关于 JTAG 与 OTG
 
