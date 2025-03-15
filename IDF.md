@@ -4,6 +4,9 @@
 # 触控功能
 
 [触控设计指南](https://github.com/espressif/esp-iot-solution/blob/release/v1.0/documents/touch_pad_solution/touch_sensor_design_cn.md)  
+> 添加电阻降低感染，建议 510Ω。
+> 触控面积尽量大。如走线处于下层过孔到上层的触控区，那么触控区下方不要铺铜。
+
 [touch_proximity_sensor 说明](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html)  
 [touch_proximity_sensor 用例参考](https://github.com/espressif/esp-iot-solution/blob/master/examples/touch/touch_proximity/main/touch_proximity_main.c)  
 
