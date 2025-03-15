@@ -18,5 +18,5 @@ https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/get-started/ind
 # vscode 设置
 
 ## 关于 c/c++ 格式化
-https://blog.csdn.net/Tony_StarkX/article/details/141894277
+[参考](https://blog.csdn.net/Tony_StarkX/article/details/141894277)  
 可以选用 `vcFormat`，然后修改 `{` 的位置让整体更紧凑
