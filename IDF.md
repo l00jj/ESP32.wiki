@@ -18,7 +18,9 @@ config.threshold_p[0] = 0.002; // 通道对应的触发参数
 config.threshold_n[0] = 0.002; // 通道对应的触发参数
 ```
 
-
+# RGBLED
+[led_strip](https://components.espressif.com/components/espressif/led_strip/versions/3.0.0?language=en)  
+可以直接用esp的官方用例 blink 作为参考
 
 
 # 关于 JTAG 与 OTG
