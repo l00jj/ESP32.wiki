@@ -1,0 +1,10 @@
+
+# Mac 环境下使用 WireShark 抓包 USB
+[参考](https://blog.csdn.net/anjisi/article/details/118651906)  
+
+1. 安装 [WireShark](https://www.wireshark.org/)；
+2. 终端 `csrutil status`，如 `System Integrity Protection status: enabled.`，则需要关闭；
+3. 关闭 SIP，[参考](https://www.jianshu.com/p/fe78d2036192)；
+3.1. 重启 `cmd+r` 进入 Recovery 模式。实用工具中打开终端，输入：`csrutil disable`，重启；
+4. 开启 USB 监控 `sudo ifconfig XHC20 up`，如 SPI 未关，会提示找不到这个端口；
+
