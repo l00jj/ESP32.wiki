@@ -16,4 +16,13 @@
 报文ID必须要与描述的一一对应，描述如果没有设定ID，就是默认 0，报文同理，但不能说没有就是可以随意。  
 
 # HID - Touch Screen 
+
+重要参考
 [stm32 USB HID多点触摸屏上报安卓触摸信号](https://blog.csdn.net/qq_43332314/article/details/109372862)  
+辅佐参考
+[ESP32S2 实现触摸屏](https://mc.dfrobot.com.cn/thread-312904-1-1.html)  
+[安卓对于触控设备的API](https://source.android.google.cn/docs/core/interaction/input/touch-devices?hl=zh-cn#touch-device-driver-requirements)  
+
+
+
+
