@@ -8,3 +8,7 @@
 3.1. 重启 `cmd+r` 进入 Recovery 模式。实用工具中打开终端，输入：`csrutil disable`，重启；
 4. 开启 USB 监控 `sudo ifconfig XHC20 up`，如 SPI 未关，会提示找不到这个端口；
 
+
+HID 报文
+
+反馈的报文必须根据描述的内容反馈，不能报少也不能报多。所以需要注意每个申报的长度。
