@@ -17,9 +17,13 @@
 
 # HID - Touch Screen 
 
-重要参考
+重要参考  
+[USB HID 标准文档](https://usb.org/sites/default/files/hut1_6.pdf)  
+[HID 描述生成工具](https://www.usb.org/document-library/hid-descriptor-tool)  
 [stm32 USB HID多点触摸屏上报安卓触摸信号](https://blog.csdn.net/qq_43332314/article/details/109372862)  
-辅佐参考
+[Touch-Screen 描述参考](./HID%E2%80%90Touch-Screen)  
+
+辅佐参考  
 [ESP32S2 实现触摸屏](https://mc.dfrobot.com.cn/thread-312904-1-1.html)  
 [安卓对于触控设备的API](https://source.android.google.cn/docs/core/interaction/input/touch-devices?hl=zh-cn#touch-device-driver-requirements)  
 
