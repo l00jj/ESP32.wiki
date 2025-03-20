@@ -23,6 +23,7 @@
 [Touch-Screen 描述参考](./HID%E2%80%90Touch-Screen)  
 
 ## 代码参考
+[触控笔参考描述](https://android.googlesource.com/kernel/msm/+/refs/heads/android-msm-bullhead-3.10-marshmallow-mr1-eas/drivers/hid/hid-uclogic.c)  
 [stm32 USB HID多点触摸屏上报安卓触摸信号](https://blog.csdn.net/qq_43332314/article/details/109372862)  
 [ESP32S2 实现触摸屏](https://mc.dfrobot.com.cn/thread-312904-1-1.html)  
 [安卓对于触控设备的API](https://source.android.google.cn/docs/core/interaction/input/touch-devices?hl=zh-cn#touch-device-driver-requirements)  
