@@ -5,10 +5,12 @@
 
 
 # 触摸按键传感器
+[触摸按键传感器 - touch_button_sensor](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_button_sensor.html)  
 
+直接照搬文档的入门示例说明即可。
 
 # 触摸接近感应传感器
-[触摸接近感应传感器](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html#id1)  
+[触摸接近感应传感器 - touch_proximity_sensor](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/touch/touch_proximity_sensor.html#id1)  
 [touch_proximity_sensor 用例参考](https://github.com/espressif/esp-iot-solution/blob/master/examples/touch/touch_proximity/main/touch_proximity_main.c)  
 
 touch_proximity_sensor 实现时核心在于配置设置表，最低启动参数
