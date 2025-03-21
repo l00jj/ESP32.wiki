@@ -21,6 +21,3 @@ https://docs.espressif.com/projects/esp-idf/zh_CN/latest/esp32s3/get-started/ind
 [参考](https://blog.csdn.net/Tony_StarkX/article/details/141894277)  
 可以选用 `vcFormat`，然后修改 `{` 的位置让整体更紧凑
 
-# 添加组件
-
-[在vscode的ESP-IDF中使用自定义组件](https://blog.csdn.net/cnnews/article/details/144693471)  
