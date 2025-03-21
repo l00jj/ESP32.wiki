@@ -17,16 +17,25 @@
 
 # HID - Touch Screen 
 
-## 标准参考
+## 参考
+
+标准文档  
 [USB HID 标准文档](https://usb.org/sites/default/files/hut1_6.pdf)  
 [HID 描述生成工具](https://www.usb.org/document-library/hid-descriptor-tool)  
 [Touch-Screen 描述参考](./HID%E2%80%90Touch-Screen)  
 
-## 代码参考
+代码参考  
 [触控笔参考描述](https://android.googlesource.com/kernel/msm/+/refs/heads/android-msm-bullhead-3.10-marshmallow-mr1-eas/drivers/hid/hid-uclogic.c)  
 [stm32 USB HID多点触摸屏上报安卓触摸信号](https://blog.csdn.net/qq_43332314/article/details/109372862)  
 [ESP32S2 实现触摸屏](https://mc.dfrobot.com.cn/thread-312904-1-1.html)  
 [安卓对于触控设备的API](https://source.android.google.cn/docs/core/interaction/input/touch-devices?hl=zh-cn#touch-device-driver-requirements)  
+
+## 代码细节
+
+在空 ESP-IDF 项目中引入 `tinny-usb` 后，需要更改 `sdkconfig` 中的 `Human Interface Device Class (HID)` `TinyUSB HID interfaces count` 至少为 `1`，默认是 `0`，会因无入口报错。  
+<img width="359" alt="image" src="https://github.com/user-attachments/assets/8e141821-3bc3-4c5c-b737-2f83d6184992" />
+
+
 
 ## 解析事项
 
