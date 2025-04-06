@@ -181,6 +181,12 @@ wifi_config,data,hex2bin,4D7944656661756C745353494400000000000000000000000000000
     wifi_config_tt wifi_config_cccc;
     size_t len = sizeof(wifi_config_cccc);
     ESP_ERROR_CHECK(nvs_get_blob(testhandle, "wifi_config", &wifi_config_cccc, &len));
+    /* 试探读取
+    size_t required_size = 0;
+    if (nvs_get_blob(handle, "wifi_cfg", NULL, &required_size) == ESP_OK) {
+        nvs_get_blob(handle, "wifi_cfg", &wifi_config, &required_size);
+    }
+    */
     
     ESP_LOGE(TAG, "----------->SSID: %s", wifi_config_cccc.ssid);      // 输出 MyDefaultSSID
     ESP_LOGE(TAG, "----------->Password: %s", wifi_config_cccc.password); // 输出 MySecurePasswordfdsfsfs
