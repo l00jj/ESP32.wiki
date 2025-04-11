@@ -1,3 +1,10 @@
+# 获取基本情况
+
+```C
+  int freeHeapSize = xPortGetFreeHeapSize();  // 当前堆剩余空间
+  int numberOfTasks = uxTaskGetNumberOfTasks();  // 当前运行的任务总数
+```
+
 # 打印任务信息
 
 打印的前提都是需要开启功能项，在 `sdkconfig` 中勾选两个项：
