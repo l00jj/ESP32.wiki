@@ -5,7 +5,7 @@
 * [x] configUSE_STATS_FORMATTING_FUNCTIONS
 
 具体使用
-```
+```C
     // 创建一个较大的缓冲区
     char task_list_buffer[1024];
 
