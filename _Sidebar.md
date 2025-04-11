@@ -5,6 +5,7 @@
 ## FreeRTOS
 * [FreeRTOS‐斥锁](./FreeRTOS%E2%80%90%E6%96%A5%E9%94%81)  
 * [FreeRTOS‐任务](./FreeRTOS%E2%80%90%E4%BB%BB%E5%8A%A1)  
+* [FreeRTOS‐系统情况](./FreeRTOS%E2%80%90%E7%B3%BB%E7%BB%9F%E6%83%85%E5%86%B5%20)  
 ## NVS
 * [NVS-非易失性存储](./NVS)  
 * [NVS‐分区自生成与初始化](./NVS%E2%80%90%E5%88%86%E5%8C%BA%E8%87%AA%E7%94%9F%E6%88%90%E4%B8%8E%E5%88%9D%E5%A7%8B%E5%8C%96)  
