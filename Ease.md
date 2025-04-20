@@ -21,7 +21,7 @@ double ease_out_sine(double t) {
 ![image](https://github.com/user-attachments/assets/cb121309-7eb9-4932-8240-9645ed3e016a)
 ```C
 double ease_in_asin(double t) {
-  return (2.0 / M_PI) * asin(t);
+  return asin(t) * 2.0 / M_PI;
 }
 ```
 
