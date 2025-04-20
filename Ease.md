@@ -1,4 +1,67 @@
-以下是几种常见的缓动函数方案，可替代或补充现有的三次方缓动函数（`ease_in_out_cubic`），适用于需要更自然过渡的场景。这些方案基于不同的数学公式和物理模拟，能够提供多样化的动画效果：
+
+## 前快后慢
+
+### Ease-Out Cubic
+![image](https://github.com/user-attachments/assets/664eece9-6552-4cd5-8552-fec5b8786ff3)
+```C
+double ease_out_cubic(double t) {
+  return 1 - pow(1 - t, 3);  // 1 - (1 - t)³
+}
+```
+
+### Ease-Out Sine（正弦缓出）
+![image](https://github.com/user-attachments/assets/3365b570-b69e-4c4b-8352-41248292cbb3)
+```C
+double ease_out_sine(double t) {
+  return sin((t * M_PI) / 2);
+}
+```
+
+### Ease-In Asin
+![image](https://github.com/user-attachments/assets/cb121309-7eb9-4932-8240-9645ed3e016a)
+```C
+double ease_in_asin(double t) {
+  return (2.0 / M_PI) * asin(t);
+}
+```
+
+
+### Ease-In Cubic
+![image](https://github.com/user-attachments/assets/1158dcb0-b976-4d67-9c8f-3681d1c98344)
+```C
+double ease_in_cubic(double t) {
+  return t * t * t;  // t³
+}
+```
+
+### Ease-In Quadratic
+![image](https://github.com/user-attachments/assets/6f65b272-366c-4dd8-a6ca-bfa2adcd7705)
+```C
+double ease_in_quad(double t) {
+  return t * t;
+}
+```
+
+## S曲线
+
+### Ease-In-Out Cubic
+![image](https://github.com/user-attachments/assets/6af13b60-7d4e-457d-b54d-b849bfd4f849)
+```C
+double ease_in_out_cubic(double t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - pow(-2 * t + 2, 3) / 2;
+}
+```
+
+### 正弦函数实现平滑的加速减速，过渡更柔和自然。
+![image](https://github.com/user-attachments/assets/02041373-b3db-4219-9322-c3ddb800eb60)
+```C
+double ease_in_out_sine(double t) {
+  return (1- cos(M_PI * t)) / 2;
+}
+```
+
+
+
 
 ---
 
