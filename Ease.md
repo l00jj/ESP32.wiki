@@ -40,26 +40,29 @@ double ease_out_cbrt(double t) {
 ```
 
 ### S曲线
-| ease_in_out_cubic |  |  |  |
+| ease_in_out_sin | ease_out_in_sin | ease_in_out_cubic | ease_out_in_cubic |
 |---------|---------|---------|---------|
-| ![image](https://github.com/user-attachments/assets/ea843f62-7276-4893-81c3-6de688dd80fb) | |||
-
-```C
-double ease_in_out_cubic(double t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - pow(-2 * t + 2, 3) / 2;
-}
-```
-
-
-| ease_in_out_sin |  |  |  |
-|---------|---------|---------|---------|
-| ![image](https://github.com/user-attachments/assets/248d64d3-4a7f-42be-b9c0-c021a480b994) | |||
+| ![image](https://github.com/user-attachments/assets/248d64d3-4a7f-42be-b9c0-c021a480b994) | ![image](https://github.com/user-attachments/assets/e2e8429d-ed38-4778-ae11-fc6a3a6c0f00) | ![image](https://github.com/user-attachments/assets/ea843f62-7276-4893-81c3-6de688dd80fb) | ![image](https://github.com/user-attachments/assets/1e23ac0c-9ed9-4c7b-b375-742a0c8726d5) |
 
 ```C
 double ease_in_out_sin(double t) {
   return (1- cos(M_PI * t)) / 2;
 }
+double ease_out_in_sin(double t) {
+  return acos(1 - 2 * t) / M_PI;
+}
+double ease_in_out_cubic(double t) {
+  return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) / 2.0;
+}
+double ease_out_in_cubic(double t) {
+  return t < 0.5 ? cbrt(t / 4.0): (2.0 - cbrt(2.0 * (1.0 - t))) / 2.0;
+}
 ```
+
+
+
+
+
 
 
 
