@@ -34,7 +34,7 @@ double ease_out_cubic(double t) {
 double ease_in_cbrt(double t) {
   return 1 - cbrt(1 - t);
 }
-double ease_out_cubic(double t) {
+double ease_out_cbrt(double t) {
   return cbrt(t);
 }
 ```
