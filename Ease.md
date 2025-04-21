@@ -56,7 +56,7 @@ double ease_in_out_cubic(double t) {
 | ![image](https://github.com/user-attachments/assets/248d64d3-4a7f-42be-b9c0-c021a480b994) | |||
 
 ```C
-double ease_in_out_sine(double t) {
+double ease_in_out_sin(double t) {
   return (1- cos(M_PI * t)) / 2;
 }
 ```
