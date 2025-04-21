@@ -1,65 +1,65 @@
 
-## 前快后慢
+### 正弦曲线
+| ease_in_cos | ease_out_sin | ease_in_asin | ease_out_acos |
+|---------|---------|---------|---------|
+| ![image](https://github.com/user-attachments/assets/18697758-e429-417a-b5e8-d77513048209) | ![image](https://github.com/user-attachments/assets/30f17df9-7f90-4ce0-9021-e33fa3306ea9) | ![image](https://github.com/user-attachments/assets/6a65fbdf-ffaa-4e41-a3ff-183e071ceeb8) | ![image](https://github.com/user-attachments/assets/dd3b9195-3d68-478d-93e5-e9c2c6e60283) |
 
-### Ease-Out Cubic
-![image](https://github.com/user-attachments/assets/664eece9-6552-4cd5-8552-fec5b8786ff3)
 ```C
-double ease_out_cubic(double t) {
-  return 1 - pow(1 - t, 3);  // 1 - (1 - t)³
+double ease_in_sin(double t) {
+  return cos((t + 2) * M_PI / 2) + 1;
 }
-```
-
-### Ease-Out Sine（正弦缓出）
-![image](https://github.com/user-attachments/assets/3365b570-b69e-4c4b-8352-41248292cbb3)
-```C
-double ease_out_sine(double t) {
-  return sin((t * M_PI) / 2);
+double ease_out_sin(double t) {
+  return sin(t * M_PI / 2);
 }
-```
-
-### Ease-In Asin
-![image](https://github.com/user-attachments/assets/cb121309-7eb9-4932-8240-9645ed3e016a)
-```C
 double ease_in_asin(double t) {
   return asin(t) * 2.0 / M_PI;
 }
+double ease_out_acos(double t) {
+  return acos(1 - t) * 2.0 / M_PI;
+}
 ```
 
+### 指数曲线
+| ease_in_cubic | ease_out_cubic | ease_in_cbrt | ease_out_cbrt |
+|---------|---------|---------|---------|
+| ![image](https://github.com/user-attachments/assets/0df2a335-9b3f-4376-9503-e64915487b4b) |![image](https://github.com/user-attachments/assets/2425a7fe-f98c-4208-9b40-aac7b5d05a58) | ![image](https://github.com/user-attachments/assets/c05349bd-60d1-49a4-83d9-2d6355be779d) | ![image](https://github.com/user-attachments/assets/4ff0e4f6-3724-4454-881d-62c20f07d18f) |
 
-### Ease-In Cubic
-![image](https://github.com/user-attachments/assets/1158dcb0-b976-4d67-9c8f-3681d1c98344)
 ```C
 double ease_in_cubic(double t) {
-  return t * t * t;  // t³
+  return t * t * t;
+}
+double ease_out_cubic(double t) {
+  return 1 - pow(1 - t, 3);
+}
+double ease_in_cbrt(double t) {
+  return 1 - cbrt(1 - t);
+}
+double ease_out_cubic(double t) {
+  return cbrt(t);
 }
 ```
 
-### Ease-In Quadratic
-![image](https://github.com/user-attachments/assets/6f65b272-366c-4dd8-a6ca-bfa2adcd7705)
-```C
-double ease_in_quad(double t) {
-  return t * t;
-}
-```
+### S曲线
+| ease_in_out_cubic |  |  |  |
+|---------|---------|---------|---------|
+| ![image](https://github.com/user-attachments/assets/ea843f62-7276-4893-81c3-6de688dd80fb) | |||
 
-## S曲线
-
-### Ease-In-Out Cubic
-![image](https://github.com/user-attachments/assets/6af13b60-7d4e-457d-b54d-b849bfd4f849)
 ```C
 double ease_in_out_cubic(double t) {
   return t < 0.5 ? 4 * t * t * t : 1 - pow(-2 * t + 2, 3) / 2;
 }
 ```
 
-### 正弦函数实现平滑的加速减速，过渡更柔和自然。
-![image](https://github.com/user-attachments/assets/02041373-b3db-4219-9322-c3ddb800eb60)
+
+| ease_in_out_sin |  |  |  |
+|---------|---------|---------|---------|
+| ![image](https://github.com/user-attachments/assets/248d64d3-4a7f-42be-b9c0-c021a480b994) | |||
+
 ```C
 double ease_in_out_sine(double t) {
   return (1- cos(M_PI * t)) / 2;
 }
 ```
-
 
 
 
