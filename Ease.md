@@ -64,7 +64,44 @@ double ease_out_in_cubic(double t) {
 
 
 
+## 坐标轴转换
 
+把原来基于 `(0,0)` 的狄卡苗坐标系旋转放到 `(startX, startY)` 作为原点，`(endX, endY)` 作为新 X 周正方向的新坐标系上
+
+```javascript
+/**
+ * 将沿 x 轴的 sin 曲线旋转并平移到目标位置
+ * @param {Array} points 原曲线点数组，格式为 [{x: number, y: number}, ...]
+ * @param {number} startX 目标起点 x 坐标
+ * @param {number} startY 目标起点 y 坐标
+ * @param {number} endX 目标终点 x 坐标
+ * @param {number} endY 目标终点 y 坐标
+ * @returns 变换后的点数组
+ */
+function transformSinCurve(points, startX, startY, endX, endY) {
+    // 计算线段方向角度 θ
+    const dx = endX - startX;
+    const dy = endY - startY;
+    const theta = Math.atan2(dy, dx); // 直接计算反正切，处理所有象限
+
+    // 计算旋转矩阵的 cosθ 和 sinθ
+    const cosTheta = Math.cos(theta);
+    const sinTheta = Math.sin(theta);
+
+    // 对每个点进行变换
+    return points.map(({x, y}) => {
+        // 1. 旋转曲线（绕原点）
+        const xRot = x * cosTheta - y * sinTheta;
+        const yRot = x * sinTheta + y * cosTheta;
+
+        // 2. 平移曲线到目标起点
+        const xFinal = xRot + startX;
+        const yFinal = yRot + startY;
+
+        return { x: xFinal, y: yFinal };
+    });
+}
+```
 
 ---
 
