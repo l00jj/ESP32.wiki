@@ -192,3 +192,7 @@ wifi_config,data,hex2bin,4D7944656661756C745353494400000000000000000000000000000
     ESP_LOGE(TAG, "----------->Password: %s", wifi_config_cccc.password); // 输出 MySecurePasswordfdsfsfs
     nvs_close(testhandle);
 ```
+
+## 读写例程
+
+https://github.com/espressif/esp-idf/blob/38628f98b9000ded87827dccbd8a5a1827392cfb/examples/storage/nvs/nvs_rw_value/main/nvs_value_example_main.c
